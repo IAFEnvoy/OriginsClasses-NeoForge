@@ -8,6 +8,7 @@ import net.minecraft.world.item.Item;
 
 public class OCItemTags {
     public static final TagKey<Item> MERCHANT_BLACKLIST = originsclasses("merchant_blacklist");
+    public static final TagKey<Item> MERCHANT_OFFERS = originsclasses("merchant_offers");
     public static final TagKey<Item> DIGGERS = originsclasses("diggers");
     public static final TagKey<Item> MELEE_WEAPONS = originsclasses("melee_weapons");
     public static final TagKey<Item> RANGE_WEAPONS = originsclasses("range_weapons");

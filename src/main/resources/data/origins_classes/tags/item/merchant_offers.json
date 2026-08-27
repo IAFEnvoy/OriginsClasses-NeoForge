@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:blaze_rod",
+    "minecraft:dragon_breath",
+    "minecraft:echo_shard",
+    "minecraft:ender_pearl",
+    "minecraft:ghast_tear",
+    "minecraft:goat_horn",
+    "minecraft:heart_of_the_sea",
+    "minecraft:music_disc_otherside",
+    "minecraft:music_disc_pigstep",
+    "minecraft:music_disc_relic",
+    "minecraft:nautilus_shell",
+    "minecraft:name_tag",
+    "minecraft:phantom_membrane",
+    "minecraft:prismarine_crystals",
+    "minecraft:prismarine_shard",
+    "minecraft:saddle",
+    "minecraft:shulker_shell",
+    "minecraft:spore_blossom",
+    "minecraft:trident",
+    "minecraft:wither_skeleton_skull"
+  ]
+}

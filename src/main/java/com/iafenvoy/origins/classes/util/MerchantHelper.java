@@ -1,7 +1,6 @@
 package com.iafenvoy.origins.classes.util;
 
 import com.google.common.collect.ImmutableSet;
-import com.google.common.collect.Sets;
 import com.iafenvoy.origins.classes.mixin.accessor.LootTableAccessor;
 import com.iafenvoy.origins.classes.registry.tag.OCItemTags;
 import net.minecraft.core.Holder;
@@ -35,7 +34,7 @@ public class MerchantHelper extends SimplePreparableReloadListener<Void> {
     private static MerchantHelper INSTANCE;
     private final HolderLookup.RegistryLookup<LootTable> lootTables;
     public Set<Holder<Item>> obtainableItems = ImmutableSet.of();
-    public Set<Holder<Item>> blacklistItems = ImmutableSet.of();
+    public Set<Holder<Item>> merchantOfferItems = ImmutableSet.of();
 
     public MerchantHelper(HolderLookup.RegistryLookup<LootTable> lootTables) {
         this.lootTables = lootTables;
@@ -62,17 +61,14 @@ public class MerchantHelper extends SimplePreparableReloadListener<Void> {
             }
         }
         this.obtainableItems = builder.build();
-        this.blacklistItems = BuiltInRegistries.ITEM.getTag(OCItemTags.MERCHANT_BLACKLIST).map(x -> x.stream().collect(Collectors.toSet())).orElse(Set.of());
+        this.merchantOfferItems = BuiltInRegistries.ITEM.getTag(OCItemTags.MERCHANT_OFFERS)
+                .map(x -> x.stream().filter(this.obtainableItems::contains).collect(Collectors.toSet()))
+                .orElse(Set.of());
     }
 
-    public Item randomObtainableItem(RandomSource random, Set<Holder<Item>> exclude) {
-        List<Holder<Item>> obtainables;
-        if (exclude.isEmpty()) {
-            obtainables = List.copyOf(this.obtainableItems);
-        } else {
-            obtainables = List.copyOf(Sets.difference(this.obtainableItems, exclude));
-        }
-        return !obtainables.isEmpty() ? obtainables.get(random.nextInt(obtainables.size())).value() : Items.AIR;
+    public Item randomMerchantOfferItem(RandomSource random) {
+        List<Holder<Item>> items = List.copyOf(this.merchantOfferItems);
+        return !items.isEmpty() ? items.get(random.nextInt(items.size())).value() : Items.AIR;
     }
 
     public static ItemStack randomEnchantedItemStack(Item item, RandomSource random, float chance, int power, RegistryAccess access) {

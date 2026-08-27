@@ -88,11 +88,10 @@ public abstract class AbstractVillagerMixin extends AgeableMob {
         MerchantOffers offers = new MerchantOffers();
         MerchantHelper helper = MerchantHelper.instance();
         RandomSource random = RandomSource.create();
-        Item desireditem = helper.randomObtainableItem(random, helper.blacklistItems);
         offers.add(new MerchantOffer(
-                new ItemCost(Items.EMERALD, random.nextInt(12) + 6),
+                new ItemCost(Items.EMERALD, random.nextInt(17) + 16),
                 MerchantHelper.randomEnchantedItemStack(
-                        helper.randomObtainableItem(random, helper.blacklistItems),
+                        helper.randomMerchantOfferItem(random),
                         random, 0.5f, 30, this.registryAccess()
                 ),
                 1,
@@ -100,8 +99,8 @@ public abstract class AbstractVillagerMixin extends AgeableMob {
                 0.05F)
         );
         offers.add(new MerchantOffer(
-                new ItemCost(desireditem, 1 + random.nextInt(Math.min(16, desireditem.getDefaultInstance().getMaxStackSize()))),
-                MerchantHelper.randomEnchantedItemStack(helper.randomObtainableItem(random, helper.blacklistItems)
+                new ItemCost(Items.EMERALD, random.nextInt(17) + 16),
+                MerchantHelper.randomEnchantedItemStack(helper.randomMerchantOfferItem(random)
                         , random, 0.5F, 30, this.registryAccess()),
                 1,
                 5,
