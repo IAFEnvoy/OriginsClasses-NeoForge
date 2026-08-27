@@ -12,6 +12,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Mixin(PotionContents.class)
 public class PotionContentsMixin implements PotionContentsWithStackAccessor {
     @Unique
@@ -30,8 +33,11 @@ public class PotionContentsMixin implements PotionContentsWithStackAccessor {
 
     @ModifyReturnValue(method = "getAllEffects", at = @At("RETURN"))
     private Iterable<MobEffectInstance> applyClericPotion(Iterable<MobEffectInstance> original) {
-        if (this.originsClasses$stack != null && this.originsClasses$stack.has(OCDataComponents.POTION_BONUS))
-            original.forEach(ClericHelper::applyPotionBonus);
+        if (this.originsClasses$stack != null && this.originsClasses$stack.has(OCDataComponents.POTION_BONUS)) {
+            List<MobEffectInstance> modified = new ArrayList<>();
+            original.forEach(effect -> modified.add(ClericHelper.applyPotionBonus(effect)));
+            return modified;
+        }
         return original;
     }
 }
